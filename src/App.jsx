@@ -6,9 +6,17 @@ import Header from './components/Header.jsx';
 import Computer from './components/Computer.jsx';
 import Footer from './components/Footer.jsx';
 
+function initialCart() {
+  const localStorageCart = localStorage.getItem('cart');
+
+  return localStorageCart
+    ? JSON.parse(localStorageCart)
+    : [];
+}
+
 function App() {
   const [data, setData] = useState([]);
-  const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')));
+  const [cart, setCart] = useState(initialCart);
 
 // Cargar los 12 productos
 useEffect(() => {
@@ -21,7 +29,7 @@ useEffect(() => {
 }, [cart]);
 
 useEffect(() => {
-  localStorage.setItem('cart', cart);
+  localStorage.setItem('cart', JSON.stringify(cart));
 }, [cart]);
 
   return (
