@@ -8,11 +8,21 @@ import Footer from './components/Footer.jsx';
 
 function App() {
   const [data, setData] = useState([]);
+  const [cart, setCart] = useState(JSON.parse(localStorage.getItem('cart')));
 
-  // Cargar los 12 productos
-  useEffect(() => {
-    setData(db);
-  }, []);
+// Cargar los 12 productos
+useEffect(() => {
+  setData(db);
+}, []);
+
+// Mostrar el contenido del carrito
+useEffect(() => {
+  console.log('Carrito de compras:', cart);
+}, [cart]);
+
+useEffect(() => {
+  localStorage.setItem('cart', cart);
+}, [cart]);
 
   return (
     <>
