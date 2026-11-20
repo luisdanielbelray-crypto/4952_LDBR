@@ -2,7 +2,7 @@
 // Se importa React para poder usar React.Fragment de forma explícita.
 import React from 'react';
 
-export default function Header() {
+export default function Header({ cart }) {
   return (
     <React.Fragment>
      <header className="py-5 header">
@@ -25,9 +25,19 @@ export default function Header() {
                   alt="imagen carrito"
                 />
                 <div id="carrito" className="bg-white p-3">
-                  <p className="text-center">
-                    El carrito esta vacio
-                  </p>
+                  {cart.length === 0 ? (
+                    <p className="text-center">
+                      El carrito esta vacio
+                    </p>
+                  ) : (
+                    <ul className="w-100 mb-0">
+                      {cart.map((computer) => (
+                        <li key={computer.id}>
+                          {computer.name} - ${computer.price} x {computer.quantity}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
               </div>
