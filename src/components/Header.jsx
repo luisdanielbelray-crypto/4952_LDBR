@@ -2,7 +2,7 @@
 // Se importa React para poder usar React.Fragment de forma explícita.
 import React from 'react';
 
-export default function Header({ cart }) {
+export default function Header({ cart, removeFromCart }) {
 const isEmpty = () => cart.length === 0;
 const cartTotal = () =>
   cart.reduce((total, item) => total + (item.price * item.quantity), 0);
@@ -41,6 +41,7 @@ const cartTotal = () =>
                           <th>Nombre</th>
                           <th>Precio</th>
                           <th>Cantidad</th>
+                          <th></th>
                         </tr>
                       </thead>
 
@@ -63,6 +64,12 @@ const cartTotal = () =>
 
                             <td className="flex align-items-start gap-4">
                               {computer.quantity}
+                            </td>
+
+                            <td>
+                              <button type="button" className="btn btn-danger" onClick={() => removeFromCart(computer.id)}>
+                                X
+                              </button>
                             </td>
                           </tr>
                         ))}
