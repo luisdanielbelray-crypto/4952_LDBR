@@ -4,6 +4,8 @@ import React from 'react';
 
 export default function Header({ cart }) {
 const isEmpty = () => cart.length === 0;
+const cartTotal = () =>
+  cart.reduce((total, item) => total + (item.price * item.quantity), 0);
 
   return (
     <React.Fragment>
@@ -67,6 +69,10 @@ const isEmpty = () => cart.length === 0;
                       </tbody>
                     </table>
                   )}
+
+                  <p className="text-end">
+                    Total pagar: <span className="fw-bold">${cartTotal()}</span>
+                  </p>
                 </div>
 
               </div>
