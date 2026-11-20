@@ -32,6 +32,11 @@ useEffect(() => {
   localStorage.setItem('cart', JSON.stringify(cart));
 }, [cart]);
 
+// Agregar productos
+function addToCart(item) {
+  setCart([...cart, { ...item, quantity: 1 }]);
+}
+
   return (
     <>
       <Header />
@@ -46,6 +51,7 @@ useEffect(() => {
             <Computer
               key={computer.id}
               computer={computer}
+              addToCart={addToCart}
             />
           ))}
         </div>

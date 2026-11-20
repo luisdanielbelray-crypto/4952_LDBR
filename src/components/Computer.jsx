@@ -1,5 +1,5 @@
 
-export default function Computer({ computer }) {
+export default function Computer({ computer, addToCart }) {
   const { name, image, description, price } = computer;
 
   return (
@@ -27,6 +27,7 @@ export default function Computer({ computer }) {
         <button
           type="button"
           className="btn btn-dark w-100"
+          onClick={() => addToCart(computer)}
         >
           Agregar al Carrito
         </button>
