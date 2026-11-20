@@ -15,6 +15,8 @@ function initialCart() {
 }
 
 function App() {
+  const MAX_QUANTITY = 5;
+  const MIN_QUANTITY = 1;
   const [data, setData] = useState([]);
   const [cart, setCart] = useState(initialCart);
 
@@ -41,7 +43,8 @@ function addToCart(item) {
 
     if (existComputer >= 0) {
       return prevCart.map(computer =>
-        computer.id === item.id
+        computer.id === item.id &&
+        computer.quantity < MAX_QUANTITY
           ? { ...computer, quantity: computer.quantity + 1 }
           : computer
       );
@@ -57,9 +60,50 @@ function removeFromCart(id) {
   );
 }
 
+function increaseQuantity(id) {
+  setCart(prevCart =>
+    prevCart.map(computer => {
+      if (
+        computer.id === id &&
+        computer.quantity < MAX_QUANTITY
+      ) {
+        return {
+          ...computer,
+          quantity: computer.quantity + 1
+        };
+      }
+
+      return computer;
+    })
+  );
+}
+
+function decreaseQuantity(id) {
+  setCart(prevCart =>
+    prevCart.map(computer => {
+      if (
+        computer.id === id &&
+        computer.quantity > MIN_QUANTITY
+      ) {
+        return {
+          ...computer,
+          quantity: computer.quantity - 1
+        };
+      }
+
+      return computer;
+    })
+  );
+}
+
   return (
     <>
-      <Header cart={cart} removeFromCart={removeFromCart} />
+      <Header
+        cart={cart}
+        removeFromCart={removeFromCart}
+        increaseQuantity={increaseQuantity}
+        decreaseQuantity={decreaseQuantity}
+      />
 
       <main className="container-xl mt-5">
         <h2 className="text-center">
