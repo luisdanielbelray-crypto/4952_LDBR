@@ -96,6 +96,10 @@ function decreaseQuantity(id) {
   );
 }
 
+function clearCart() {
+  setCart([]);
+}
+
   return (
     <>
       <Header
@@ -103,6 +107,7 @@ function decreaseQuantity(id) {
         removeFromCart={removeFromCart}
         increaseQuantity={increaseQuantity}
         decreaseQuantity={decreaseQuantity}
+        clearCart={clearCart}
       />
 
       <main className="container-xl mt-5">
@@ -129,3 +134,4 @@ function decreaseQuantity(id) {
 }
 
 export default App;
+

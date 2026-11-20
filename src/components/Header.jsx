@@ -6,7 +6,8 @@ export default function Header({
   cart,
   removeFromCart,
   increaseQuantity,
-  decreaseQuantity
+  decreaseQuantity,
+  clearCart
 }) {
 const isEmpty = () => cart.length === 0;
 const cartTotal = () =>
@@ -101,6 +102,14 @@ const cartTotal = () =>
                   <p className="text-end">
                     Total pagar: <span className="fw-bold">${cartTotal()}</span>
                   </p>
+
+                  <button
+                    type="button"
+                    className="btn btn-dark w-100 mt-3 p-2"
+                    onClick={clearCart}
+                  >
+                    Vaciar Carrito
+                  </button>
                 </div>
 
               </div>
@@ -111,3 +120,5 @@ const cartTotal = () =>
     </React.Fragment>
   );
 }
+
+
