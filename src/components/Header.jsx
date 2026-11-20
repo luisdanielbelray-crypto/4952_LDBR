@@ -3,6 +3,8 @@
 import React from 'react';
 
 export default function Header({ cart }) {
+const isEmpty = () => cart.length === 0;
+
   return (
     <React.Fragment>
      <header className="py-5 header">
@@ -25,18 +27,45 @@ export default function Header({ cart }) {
                   alt="imagen carrito"
                 />
                 <div id="carrito" className="bg-white p-3">
-                  {cart.length === 0 ? (
+                  {isEmpty() ? (
                     <p className="text-center">
                       El carrito esta vacio
                     </p>
                   ) : (
-                    <ul className="w-100 mb-0">
-                      {cart.map((computer) => (
-                        <li key={computer.id}>
-                          {computer.name} - ${computer.price} x {computer.quantity}
-                        </li>
-                      ))}
-                    </ul>
+                    <table className="w-100 table">
+                      <thead>
+                        <tr>
+                          <th>Imagen</th>
+                          <th>Nombre</th>
+                          <th>Precio</th>
+                          <th>Cantidad</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {cart.map((computer) => (
+                          <tr key={computer.id}>
+                            <td>
+                              <img
+                                className="img-fluid"
+                                src={`/img/${computer.image}.jpg`}
+                                alt={computer.name}
+                              />
+                            </td>
+
+                            <td>{computer.name}</td>
+
+                            <td className="fw-bold">
+                              ${computer.price}
+                            </td>
+
+                            <td className="flex align-items-start gap-4">
+                              {computer.quantity}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   )}
                 </div>
 
