@@ -34,7 +34,21 @@ useEffect(() => {
 
 // Agregar productos
 function addToCart(item) {
-  setCart([...cart, { ...item, quantity: 1 }]);
+  setCart(prevCart => {
+    const existComputer = prevCart.findIndex(
+      computer => computer.id === item.id
+    );
+
+    if (existComputer >= 0) {
+      return prevCart.map(computer =>
+        computer.id === item.id
+          ? { ...computer, quantity: computer.quantity + 1 }
+          : computer
+      );
+    }
+
+    return [...prevCart, { ...item, quantity: 1 }];
+  });
 }
 
   return (
